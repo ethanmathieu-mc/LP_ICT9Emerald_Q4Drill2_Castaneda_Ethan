@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+    .container{
+            background-color: rgb(193, 152, 41);
+            padding: 20px;
+            width: 500px;
+            margin: auto;
+            border: 1px solid rgb(116, 136, 180);
+            border-radius: 5%;
+        }
+     body {
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background: rgb(116, 109, 26);
+        }
+      input{
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        button{
+            padding: 8px 15px;
+            width: 80%;
+            border-radius: 5px;
+            background-color: rgb(181, 58, 49);
+        }
+
+        .output{
+            margin-top: 15px;
+            text-align: left;
+        }    
+</style>
+    
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Heat Index Checker</h1>
+        <h3>Temperature (°C)</h3>
+        <input type="number" id="temp" placeholder="Input temperature in Celsius">
+         <h3>Humidity (%)</h3>
+        <input type="number" id="humidity" placeholder="Input humidity">
+        <button onclick="evaluateHeatIndex()"> Calculate Heat Index </button> 
+    <div class="output">
+        <p id="result"> </p>
+    </div>
+    </div>
+
+    <script>
+        function evaluateHeatIndex(){
+            var temp = document.getElementById("temp").value;
+            var humidity = document.getElementById("humidity").value;
+
+            if(temp === "" || humidity === ""){
+                alert("Please enter values for both temperature and humidity.");
+                return;
+            }
+
+            temp = Number(temp);
+            humidity = Number(humidity);
+            var heatIndex = temp + (0.33 * humidity) - 4;
+            var res = "";
+
+             if(heatIndex <= 27){
+        res = "Comfortable / Cool";
+    }
+    else if(heatIndex <= 32){
+        res = "Warm";
+    }
+    else if(heatIndex <= 37){
+        res = "Hot";
+    }
+    else if(heatIndex <= 41){
+        res = "Very Hot / Caution";
+    }
+    else{
+        res = "Extreme Heat / Danger";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Temperature: " + temp + "°C<br>" +
+        "Humidity: " + humidity + "%<br>" +
+        "Heat Index: " + heatIndex.toFixed(2) + "°C<br>" +
+        "Result: " + res;
+        }
+
+    </script>
+</body>
+</html>
